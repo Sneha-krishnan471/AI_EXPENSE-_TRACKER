@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='dashboard.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard-header">
+    <h1>Welcome {{name}}</h1>
+
+    <div class="profile-menu">
+        <img src="{{ url_for('static', filename='profile_icon.png') }}" id="profile-icon">
+        <div id="logout-dropdown">
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-main">
+
+<!-- LEFT SIDE -->
+<div class="dashboard-left">
+
+<!-- Budget Section -->
+<h3>Set Monthly Budget</h3>
+<form action="/set_budget" method="POST">
+    <input type="number" name="budget" placeholder="Enter monthly budget" required>
+    <button type="submit">Update Budget</button>
+</form>
+
+<div class="budget-info">
+<p>Monthly Budget: ₹{{budget}}</p>
+<p>Total Spent: ₹{{spent}}</p>
+<p>Remaining Budget: ₹{{budget - spent}}</p>
+</div>
+
+{% if alert %}
+<p style="color:red;font-weight:bold">{{alert}}</p>
+{% endif %}
+
+{% if prediction %}
+<p>Next Month Predicted Spending: ₹{{prediction}}</p>
+{% endif %}
+
+<!-- AI Chatbot -->
+<div class="chat-section">
+<h3>AI Expense Assistant 💬</h3>
+
+<div id="chatbox"></div>
+
+<input type="text" id="userinput" placeholder="Type expense like 'spent 200 for food'">
+<button id="sendbtn">Send</button>
+
+</div>
+
+<!-- Expense History -->
+<h2>Expense History</h2>
+
+<table>
+<tr>
+<th>Amount</th>
+<th>Category</th>
+<th>Description</th>
+<th>Date</th>
+</tr>
+
+{% for expense in expenses %}
+<tr>
+<td>{{expense[0]}}</td>
+<td>{{expense[1]}}</td>
+<td>{{expense[2]}}</td>
+<td>{{expense[3]}}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+
+<!-- RIGHT SIDE -->
+<div class="dashboard-right">
+
+<h3>Category Chart</h3>
+<canvas id="pieChart"></canvas>
+
+<h3>Monthly Trend</h3>
+<canvas id="lineChart"></canvas>
+
+</div>
+
+</div>
+
+
+<script>
+
+const profileIcon = document.getElementById("profile-icon");
+const logoutDropdown = document.getElementById("logout-dropdown");
+
+profileIcon.onclick = () => {
+    logoutDropdown.classList.toggle("show");
+}
+
+
+var labels = JSON.parse('{{ labels | tojson }}');
+var values = JSON.parse('{{ values | tojson }}');
+
+new Chart(document.getElementById("pieChart"), {
+    type: 'pie',
+    data: {
+        labels: labels,
+        datasets: [{ data: values }]
+    }
+});
+
+
+var months = JSON.parse('{{ months | tojson }}');
+var totals = JSON.parse('{{ totals | tojson }}');
+
+new Chart(document.getElementById("lineChart"), {
+    type: 'line',
+    data: {
+        labels: months,
+        datasets: [{ data: totals }]
+    }
+});
+
+
+const chatbox = document.getElementById("chatbox");
+const userinput = document.getElementById("userinput");
+const sendbtn = document.getElementById("sendbtn");
+
+sendbtn.onclick = sendMessage;
+
+userinput.addEventListener("keypress", function(e){
+    if(e.key === "Enter") sendMessage();
+});
+
+
+function sendMessage(){
+
+    const msg = userinput.value;
+
+    if(!msg) return;
+
+    appendMessage(msg,"user");
+
+    userinput.value="";
+
+    fetch("/chat",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({message:msg})
+    })
+
+    .then(res=>res.json())
+    .then(data=>{
+        appendMessage(data.reply,"bot")
+    });
+
+}
+
+
+function appendMessage(msg,sender){
+
+    const div=document.createElement("div");
+
+    div.className="chat-msg "+sender;
+
+    div.textContent=msg;
+
+    chatbox.appendChild(div);
+
+    chatbox.scrollTop=chatbox.scrollHeight;
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,206 @@
+body{
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+margin:0;
+background:#f5f7fb;
+color:#333;
+}
+
+/* HEADER */
+
+.dashboard-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:white;
+padding:20px 40px;
+box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+.dashboard-header h1{
+margin:0;
+font-size:24px;
+}
+
+/* PROFILE */
+
+.profile-menu{
+position:relative;
+}
+
+#profile-icon{
+width:40px;
+cursor:pointer;
+border-radius:50%;
+}
+
+#logout-dropdown{
+display:none;
+position:absolute;
+right:0;
+top:50px;
+background:white;
+box-shadow:0 4px 15px rgba(0,0,0,0.15);
+border-radius:8px;
+overflow:hidden;
+}
+
+#logout-dropdown a{
+display:block;
+padding:10px 20px;
+text-decoration:none;
+color:#333;
+}
+
+#logout-dropdown a:hover{
+background:#f0f0f0;
+}
+
+.show{
+display:block;
+}
+
+/* MAIN GRID */
+
+.dashboard-main{
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:30px;
+padding:30px;
+}
+
+/* LEFT SIDE */
+
+.dashboard-left{
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 4px 20px rgba(0,0,0,0.05);
+}
+
+/* RIGHT SIDE */
+
+.dashboard-right{
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 4px 20px rgba(0,0,0,0.05);
+}
+
+/* BUDGET SECTION */
+
+form input{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:8px;
+border:1px solid #ddd;
+}
+
+form button{
+margin-top:10px;
+padding:10px;
+width:100%;
+border:none;
+background:#4f46e5;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+form button:hover{
+background:#4338ca;
+}
+
+.budget-info{
+margin-top:15px;
+background:#f8f9ff;
+padding:15px;
+border-radius:8px;
+}
+
+/* CHATBOT */
+
+.chat-section{
+margin-top:30px;
+background:#f9fafc;
+padding:15px;
+border-radius:10px;
+}
+
+#chatbox{
+height:200px;
+overflow-y:auto;
+background:white;
+border-radius:8px;
+padding:10px;
+margin-bottom:10px;
+border:1px solid #eee;
+}
+
+.chat-msg{
+padding:8px;
+margin:5px 0;
+border-radius:8px;
+max-width:70%;
+}
+
+.chat-msg.user{
+background:#4f46e5;
+color:white;
+margin-left:auto;
+}
+
+.chat-msg.bot{
+background:#eee;
+}
+
+/* CHAT INPUT */
+
+#userinput{
+width:75%;
+padding:10px;
+border-radius:8px;
+border:1px solid #ddd;
+}
+
+#sendbtn{
+padding:10px 15px;
+background:#10b981;
+border:none;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+#sendbtn:hover{
+background:#059669;
+}
+
+/* TABLE */
+
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+}
+
+th{
+background:#f3f4f6;
+padding:10px;
+text-align:left;
+}
+
+td{
+padding:10px;
+border-bottom:1px solid #eee;
+}
+
+tr:hover{
+background:#fafafa;
+}
+
+/* CHART AREA */
+
+canvas{
+margin-top:20px;
+}
